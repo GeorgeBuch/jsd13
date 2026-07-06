@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Food Guide</title>
+</head>
+<body>
+
+<p id="foodDisplay"></p>
+
+<script src="my-arrays.js"></script>
+<script>
+  document.getElementById('foodDisplay').textContent = food
+</script>
+
+<h1>World Food Guide</h1>
+<div id="foodList"></div>
+
+<script src="my-object.js"></script>
+<script>
+  const list = document.getElementById('foodList')
+
+  foodDatabase.forEach(item => {
+    const div = document.createElement('div')
+    div.innerHTML = `
+      <h3>${item.name}</h3>
+      <img src="${item.image}" alt="${item.name}" width="200">
+      <p>Cuisine: ${item.cuisine}</p>
+      <p>Origin: ${item.origin}</p>
+      <p>${item.vegetarian ? 'Vegetarian' : 'Non-Vegetarian'}</p>
+      <hr>
+    `
+    list.appendChild(div)
+  })
+</script>
+
+</body>
+</html>
